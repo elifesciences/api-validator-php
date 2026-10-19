@@ -10,21 +10,11 @@ lint: build
 test: build lint
 	docker run --rm $(PROJECT_NAME):$(PHP_VERSION) bash -c './project_tests.sh'
 
-test-7.1:
-	@$(MAKE) PHP_VERSION=7.1 test
-test-7.2:
-	@$(MAKE) PHP_VERSION=7.2 test
-test-7.3:
-	@$(MAKE) PHP_VERSION=7.3 test
-test-7.4:
-	@$(MAKE) PHP_VERSION=7.4 test
-test-8.0:
-	@$(MAKE) PHP_VERSION=8.0 test
-test-8.1:
-	@$(MAKE) PHP_VERSION=8.1 test
-test-8.2:
-	@$(MAKE) PHP_VERSION=8.2 test
 test-8.3:
 	@$(MAKE) PHP_VERSION=8.3 test
+test-8.4:
+	@$(MAKE) PHP_VERSION=8.4 test
+test-8.5:
+	@$(MAKE) PHP_VERSION=8.5 test
 
-test-all: test-7.1 test-7.2 test-7.3 test-7.4 test-8.0 test-8.1 test-8.2 test-8.3
+test-all: test-8.3 test-8.4 test-8.5
